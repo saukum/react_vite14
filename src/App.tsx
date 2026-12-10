@@ -5,6 +5,7 @@ import { Faq } from './components/Faq'
 import { Footer } from './components/Footer'
 import { Header } from './components/Header'
 import { Hero } from './components/Hero'
+import { MobileBar } from './components/MobileBar'
 import { Process } from './components/Process'
 import { Services } from './components/Services'
 
@@ -23,6 +24,7 @@ export default function App() {
         <ContactForm country={country} onCountryChange={setCountry} />
       </main>
       <Footer />
+      <MobileBar />
     </>
   )
 }

@@ -1,15 +1,22 @@
+import { ChevronDown } from 'lucide-react'
 import { faq } from '../content'
 
 export function Faq() {
   return (
-    <section className="section section--alt" id="faq">
+    <section className="section section--tint" id="faq">
       <div className="container container--narrow">
-        <h2>Частые вопросы</h2>
+        <header className="section__head">
+          <p className="kicker">Вопросы</p>
+          <h2>Частые вопросы</h2>
+        </header>
 
         <div className="faq">
           {faq.map((item) => (
             <details key={item.q} className="faq__item">
-              <summary>{item.q}</summary>
+              <summary>
+                <span>{item.q}</span>
+                <ChevronDown size={20} aria-hidden="true" />
+              </summary>
               <p>{item.a}</p>
             </details>
           ))}

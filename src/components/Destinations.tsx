@@ -1,3 +1,4 @@
+import { ArrowUpRight } from 'lucide-react'
 import { destinations } from '../content'
 
 type Props = {
@@ -8,20 +9,30 @@ export function Destinations({ onSelect }: Props) {
   return (
     <section className="section" id="countries">
       <div className="container">
-        <h2>Направления</h2>
-        <p className="section__lead">
-          Оформляем визы в популярные страны. Не нашли свою? Напишите нам —
-          подскажем, можем ли помочь.
-        </p>
+        <header className="section__head">
+          <p className="kicker">Направления</p>
+          <h2>Куда планируете поехать?</h2>
+          <p className="section__lead">
+            Оформляем визы в популярные страны. Не нашли свою? Напишите нам —
+            подскажем, можем ли помочь.
+          </p>
+        </header>
 
-        <div className="grid grid--3">
+        <div className="grid grid--cards">
           {destinations.map((d) => (
-            <article key={d.name} className="card">
+            <a
+              key={d.name}
+              className="card card--link"
+              href="#contact"
+              onClick={() => onSelect(d.name)}
+              aria-label={`${d.name}: оставить заявку`}
+            >
               <div className="card__head">
-                <span className="card__code" aria-hidden="true">
+                <span className="code" aria-hidden="true">
                   {d.code}
                 </span>
                 <h3>{d.name}</h3>
+                <ArrowUpRight className="card__arrow" size={20} aria-hidden="true" />
               </div>
               <ul className="tags">
                 {d.visas.map((v) => (
@@ -29,18 +40,11 @@ export function Destinations({ onSelect }: Props) {
                 ))}
               </ul>
               <p>{d.note}</p>
-              <a
-                className="link"
-                href="#contact"
-                onClick={() => onSelect(d.name)}
-              >
-                Оставить заявку →
-              </a>
-            </article>
+            </a>
           ))}
         </div>
 
-        <p className="muted small">
+        <p className="fineprint">
           Сроки и консульские сборы устанавливает консульство и могут
           меняться — актуальные данные сообщим при консультации.
         </p>

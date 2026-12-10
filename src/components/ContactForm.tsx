@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import type { FormEvent } from 'react'
+import { Clock, Mail, MapPin, Phone, Send } from 'lucide-react'
 import { contacts, destinations } from '../content'
 
 type Props = {
@@ -13,7 +14,7 @@ export function ContactForm({ country, onCountryChange }: Props) {
   const [comment, setComment] = useState('')
   const [agree, setAgree] = useState(false)
 
-  // Формы без сервера нет: заявка уходит через почтовый клиент пользователя.
+  // Сервера у сайта нет: заявка уходит через почтовый клиент пользователя.
   function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
     const subject = `Заявка на визу${country ? `: ${country}` : ''}`
@@ -35,6 +36,7 @@ export function ContactForm({ country, onCountryChange }: Props) {
     <section className="section" id="contact">
       <div className="container contact">
         <div className="contact__info">
+          <p className="kicker">Контакты</p>
           <h2>Оставьте заявку</h2>
           <p className="section__lead">
             Расскажите, куда и когда планируете поездку. Мы свяжемся с вами и
@@ -43,27 +45,39 @@ export function ContactForm({ country, onCountryChange }: Props) {
 
           <ul className="contact__list">
             <li>
-              <span>Телефон</span>
-              <a href={contacts.phoneHref}>{contacts.phone}</a>
+              <Phone size={20} aria-hidden="true" />
+              <div>
+                <span>Телефон</span>
+                <a href={contacts.phoneHref}>{contacts.phone}</a>
+              </div>
             </li>
             <li>
-              <span>Email</span>
-              <a href={`mailto:${contacts.email}`}>{contacts.email}</a>
+              <Mail size={20} aria-hidden="true" />
+              <div>
+                <span>Email</span>
+                <a href={`mailto:${contacts.email}`}>{contacts.email}</a>
+              </div>
             </li>
             <li>
-              <span>Адрес</span>
-              {contacts.address}
+              <MapPin size={20} aria-hidden="true" />
+              <div>
+                <span>Адрес</span>
+                {contacts.address}
+              </div>
             </li>
             <li>
-              <span>Режим работы</span>
-              {contacts.hours}
+              <Clock size={20} aria-hidden="true" />
+              <div>
+                <span>Режим работы</span>
+                {contacts.hours}
+              </div>
             </li>
           </ul>
         </div>
 
         <form className="form" onSubmit={handleSubmit}>
-          <label>
-            Ваше имя
+          <label className="field">
+            <span>Ваше имя</span>
             <input
               type="text"
               name="name"
@@ -74,12 +88,13 @@ export function ContactForm({ country, onCountryChange }: Props) {
             />
           </label>
 
-          <label>
-            Телефон
+          <label className="field">
+            <span>Телефон</span>
             <input
               type="tel"
               name="phone"
               autoComplete="tel"
+              inputMode="tel"
               required
               placeholder="+7 ___ ___ __ __"
               value={phone}
@@ -87,8 +102,8 @@ export function ContactForm({ country, onCountryChange }: Props) {
             />
           </label>
 
-          <label>
-            Направление
+          <label className="field">
+            <span>Направление</span>
             <select
               name="country"
               value={country}
@@ -104,8 +119,8 @@ export function ContactForm({ country, onCountryChange }: Props) {
             </select>
           </label>
 
-          <label>
-            Комментарий
+          <label className="field">
+            <span>Комментарий</span>
             <textarea
               name="comment"
               rows={3}
@@ -125,10 +140,11 @@ export function ContactForm({ country, onCountryChange }: Props) {
             <span>Согласен(на) на обработку персональных данных</span>
           </label>
 
-          <button className="btn btn--primary" type="submit">
+          <button className="btn btn--primary btn--lg" type="submit">
+            <Send size={18} aria-hidden="true" />
             Отправить заявку
           </button>
-          <p className="muted small">
+          <p className="fineprint">
             Откроется ваша почтовая программа с готовым письмом.
           </p>
         </form>

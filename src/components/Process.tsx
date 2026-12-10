@@ -4,8 +4,11 @@ export function Process() {
   return (
     <section className="section" id="process">
       <div className="container">
-        <h2>Как мы работаем</h2>
-        <p className="section__lead">Пять понятных шагов от заявки до визы.</p>
+        <header className="section__head">
+          <p className="kicker">Как мы работаем</p>
+          <h2>Пять понятных шагов</h2>
+          <p className="section__lead">От заявки до визы в паспорте.</p>
+        </header>
 
         <ol className="steps">
           {steps.map((s) => (
