@@ -1,33 +1,22 @@
-import { useEffect } from 'react'
-import DarkModeOutlined from '@mui/icons-material/DarkModeOutlined'
-import LightModeOutlined from '@mui/icons-material/LightModeOutlined'
-import IconButton from '@mui/material/IconButton'
-import Tooltip from '@mui/material/Tooltip'
-import { useColorScheme } from '@mui/material/styles'
-import { themeColor } from '../theme'
+import { Moon, Sun } from 'lucide-react'
+import { Button } from '@/components/ui/button'
+import { useTheme } from '../useTheme'
 
 export function ThemeToggle() {
-  const { mode, systemMode, setMode } = useColorScheme()
-  // Пока пользователь не выбрал тему сам, mode === 'system'.
-  const resolved = (mode === 'system' ? systemMode : mode) ?? 'light'
-  const isDark = resolved === 'dark'
+  const { theme, toggle } = useTheme()
+  const isDark = theme === 'dark'
   const label = isDark ? 'Включить светлую тему' : 'Включить тёмную тему'
 
-  useEffect(() => {
-    document
-      .querySelector('meta[name="theme-color"]')
-      ?.setAttribute('content', themeColor[resolved])
-  }, [resolved])
-
   return (
-    <Tooltip title={label}>
-      <IconButton
-        color="inherit"
-        aria-label={label}
-        onClick={() => setMode(isDark ? 'light' : 'dark')}
-      >
-        {isDark ? <LightModeOutlined /> : <DarkModeOutlined />}
-      </IconButton>
-    </Tooltip>
+    <Button
+      variant="outline"
+      size="icon"
+      className="size-10"
+      onClick={toggle}
+      aria-label={label}
+      title={label}
+    >
+      {isDark ? <Sun /> : <Moon />}
+    </Button>
   )
 }

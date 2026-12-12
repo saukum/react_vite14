@@ -1,17 +1,14 @@
-import Step from '@mui/material/Step'
-import StepContent from '@mui/material/StepContent'
-import StepLabel from '@mui/material/StepLabel'
-import Stepper from '@mui/material/Stepper'
-import Typography from '@mui/material/Typography'
-import { useTheme } from '@mui/material/styles'
-import useMediaQuery from '@mui/material/useMediaQuery'
+import { Badge } from '@/components/ui/badge'
+import {
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+} from '@/components/ui/card'
 import { steps } from '../content'
 import { Section } from './Section'
 
 export function Process() {
-  const theme = useTheme()
-  const wide = useMediaQuery(theme.breakpoints.up('md'))
-
   return (
     <Section
       id="process"
@@ -19,38 +16,23 @@ export function Process() {
       title="Пять понятных шагов"
       lead="От заявки до визы в паспорте."
     >
-      {/* Это описание процесса, а не прогресс: все шаги показаны активными. */}
-      <Stepper
-        nonLinear
-        orientation={wide ? 'horizontal' : 'vertical'}
-        alternativeLabel={wide}
-        sx={{ alignItems: wide ? 'flex-start' : 'stretch' }}
-      >
-        {steps.map((s) => (
-          <Step key={s.title} active expanded>
-            <StepLabel>
-              <Typography component="h3" sx={{ fontWeight: 700 }}>
-                {s.title}
-              </Typography>
-              {wide && (
-                <Typography
-                  variant="body2"
-                  sx={{ color: 'text.secondary', mt: 1 }}
-                >
-                  {s.text}
-                </Typography>
-              )}
-            </StepLabel>
-            {!wide && (
-              <StepContent>
-                <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-                  {s.text}
-                </Typography>
-              </StepContent>
-            )}
-          </Step>
+      <ol className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+        {steps.map((s, i) => (
+          <li key={s.title}>
+            <Card className="h-full">
+              <CardHeader>
+                <Badge className="mb-2 size-7 rounded-full p-0">{i + 1}</Badge>
+                <CardTitle>
+                  <h3>{s.title}</h3>
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="text-muted-foreground">
+                {s.text}
+              </CardContent>
+            </Card>
+          </li>
         ))}
-      </Stepper>
+      </ol>
     </Section>
   )
 }

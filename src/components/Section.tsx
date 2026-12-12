@@ -1,7 +1,6 @@
 import type { ReactNode } from 'react'
-import Box from '@mui/material/Box'
-import Container from '@mui/material/Container'
-import Typography from '@mui/material/Typography'
+import { cn } from '@/lib/utils'
+import { Badge } from '@/components/ui/badge'
 
 type Props = {
   id: string
@@ -9,43 +8,37 @@ type Props = {
   title: string
   lead?: string
   tinted?: boolean
-  maxWidth?: 'md' | 'lg'
+  narrow?: boolean
   children: ReactNode
 }
 
-// Общий каркас секции: надзаголовок, заголовок и подводка.
+// Общий каркас секции: метка, заголовок и подводка.
 export function Section({
   id,
   kicker,
   title,
   lead,
   tinted,
-  maxWidth = 'lg',
+  narrow,
   children,
 }: Props) {
   return (
-    <Box
-      component="section"
+    <section
       id={id}
-      sx={{
-        py: { xs: 7, md: 12 },
-        bgcolor: tinted ? 'action.hover' : 'transparent',
-      }}
+      className={cn('py-16 lg:py-24', tinted && 'border-y bg-muted/40')}
     >
-      <Container maxWidth={maxWidth}>
-        <Box sx={{ mb: { xs: 4, md: 6 }, maxWidth: 640 }}>
-          <Typography variant="overline" sx={{ color: 'primary.main' }}>
+      <div className={cn('mx-auto px-4', narrow ? 'max-w-3xl' : 'max-w-6xl')}>
+        <div className="mb-8 max-w-2xl lg:mb-12">
+          <Badge variant="outline" className="mb-3">
             {kicker}
-          </Typography>
-          <Typography variant="h2" gutterBottom>
+          </Badge>
+          <h2 className="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
             {title}
-          </Typography>
-          {lead && (
-            <Typography sx={{ color: 'text.secondary' }}>{lead}</Typography>
-          )}
-        </Box>
+          </h2>
+          {lead && <p className="mt-3 text-muted-foreground">{lead}</p>}
+        </div>
         {children}
-      </Container>
-    </Box>
+      </div>
+    </section>
   )
 }

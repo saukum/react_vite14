@@ -1,13 +1,12 @@
-import ArrowOutward from '@mui/icons-material/ArrowOutward'
-import Avatar from '@mui/material/Avatar'
-import Card from '@mui/material/Card'
-import CardActionArea from '@mui/material/CardActionArea'
-import CardContent from '@mui/material/CardContent'
-import CardHeader from '@mui/material/CardHeader'
-import Chip from '@mui/material/Chip'
-import Grid from '@mui/material/Grid'
-import Stack from '@mui/material/Stack'
-import Typography from '@mui/material/Typography'
+import { ArrowUpRight } from 'lucide-react'
+import { Badge } from '@/components/ui/badge'
+import {
+  Card,
+  CardAction,
+  CardContent,
+  CardHeader,
+  CardTitle,
+} from '@/components/ui/card'
 import { destinations } from '../content'
 import { Section } from './Section'
 
@@ -23,71 +22,52 @@ export function Destinations({ onSelect }: Props) {
       title="Куда планируете поехать?"
       lead="Оформляем визы в популярные страны. Не нашли свою? Напишите нам — подскажем, можем ли помочь."
     >
-      <Grid container spacing={2}>
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {destinations.map((d) => (
-          <Grid key={d.name} size={{ xs: 12, sm: 6, md: 4 }}>
-            <Card variant="outlined" sx={{ height: '100%' }}>
-              <CardActionArea
-                href="#contact"
-                onClick={() => onSelect(d.name)}
-                aria-label={`${d.name}: оставить заявку`}
-                sx={{
-                  height: '100%',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  alignItems: 'stretch',
-                  justifyContent: 'flex-start',
-                }}
-              >
-                <CardHeader
-                  avatar={
-                    <Avatar
-                      variant="rounded"
-                      sx={{
-                        bgcolor: 'primary.main',
-                        color: 'primary.contrastText',
-                        fontSize: '0.95rem',
-                        fontWeight: 700,
-                      }}
-                    >
-                      {d.code}
-                    </Avatar>
-                  }
-                  title={d.name}
-                  action={<ArrowOutward color="action" />}
-                  slotProps={{
-                    title: { component: 'h3', variant: 'h3' },
-                    action: { sx: { alignSelf: 'center', m: 0 } },
-                  }}
-                />
-                <CardContent sx={{ pt: 0 }}>
-                  <Stack
-                    direction="row"
-                    useFlexGap
-                    sx={{ flexWrap: 'wrap', gap: 0.75, mb: 2 }}
+          <a
+            key={d.name}
+            href="#contact"
+            onClick={() => onSelect(d.name)}
+            aria-label={`${d.name}: оставить заявку`}
+            className="group rounded-xl outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+          >
+            <Card className="h-full transition group-hover:-translate-y-0.5 group-hover:shadow-lg group-hover:ring-foreground/25">
+              <CardHeader className="items-center">
+                <CardTitle className="flex items-center gap-3 text-lg">
+                  <span
+                    className="grid size-10 place-items-center rounded-lg bg-primary text-sm font-semibold text-primary-foreground"
+                    aria-hidden="true"
                   >
-                    {d.visas.map((v) => (
-                      <Chip key={v} size="small" label={v} />
-                    ))}
-                  </Stack>
-                  <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-                    {d.note}
-                  </Typography>
-                </CardContent>
-              </CardActionArea>
+                    {d.code}
+                  </span>
+                  <h3>{d.name}</h3>
+                </CardTitle>
+                <CardAction className="self-center">
+                  <ArrowUpRight
+                    className="size-5 text-muted-foreground transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-foreground"
+                    aria-hidden="true"
+                  />
+                </CardAction>
+              </CardHeader>
+              <CardContent className="grid gap-3">
+                <div className="flex flex-wrap gap-1.5">
+                  {d.visas.map((v) => (
+                    <Badge key={v} variant="secondary">
+                      {v}
+                    </Badge>
+                  ))}
+                </div>
+                <p className="text-muted-foreground">{d.note}</p>
+              </CardContent>
             </Card>
-          </Grid>
+          </a>
         ))}
-      </Grid>
+      </div>
 
-      <Typography
-        variant="caption"
-        component="p"
-        sx={{ color: 'text.secondary', mt: 2.5 }}
-      >
+      <p className="mt-5 text-xs text-muted-foreground">
         Сроки и консульские сборы устанавливает консульство и могут меняться —
         актуальные данные сообщим при консультации.
-      </Typography>
+      </p>
     </Section>
   )
 }

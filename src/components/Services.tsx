@@ -1,25 +1,29 @@
-import DescriptionOutlined from '@mui/icons-material/DescriptionOutlined'
-import EventAvailableOutlined from '@mui/icons-material/EventAvailableOutlined'
-import ExploreOutlined from '@mui/icons-material/ExploreOutlined'
-import FactCheckOutlined from '@mui/icons-material/FactCheckOutlined'
-import RecordVoiceOverOutlined from '@mui/icons-material/RecordVoiceOverOutlined'
-import ReplayOutlined from '@mui/icons-material/ReplayOutlined'
-import Avatar from '@mui/material/Avatar'
-import Card from '@mui/material/Card'
-import CardContent from '@mui/material/CardContent'
-import Grid from '@mui/material/Grid'
-import Typography from '@mui/material/Typography'
+import {
+  CalendarCheck,
+  Compass,
+  FileCheck,
+  FileText,
+  Mic,
+  RotateCcw,
+} from 'lucide-react'
+import type { LucideIcon } from 'lucide-react'
+import {
+  Card,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from '@/components/ui/card'
 import { services } from '../content'
 import { Section } from './Section'
 
 // Порядок иконок соответствует порядку услуг в content.ts.
-const icons = [
-  ExploreOutlined,
-  FactCheckOutlined,
-  DescriptionOutlined,
-  EventAvailableOutlined,
-  RecordVoiceOverOutlined,
-  ReplayOutlined,
+const icons: LucideIcon[] = [
+  Compass,
+  FileCheck,
+  FileText,
+  CalendarCheck,
+  Mic,
+  RotateCcw,
 ]
 
 export function Services() {
@@ -31,34 +35,27 @@ export function Services() {
       lead="Вы занимаетесь подготовкой к поездке, а мы — документами и записью."
       tinted
     >
-      <Grid container spacing={2}>
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {services.map((s, i) => {
-          const Icon = icons[i] ?? ExploreOutlined
+          const Icon = icons[i] ?? Compass
           return (
-            <Grid key={s.title} size={{ xs: 12, sm: 6, md: 4 }}>
-              <Card sx={{ height: '100%' }}>
-                <CardContent sx={{ p: 3 }}>
-                  <Avatar
-                    sx={{
-                      bgcolor: 'secondary.main',
-                      color: 'secondary.contrastText',
-                      mb: 2,
-                    }}
-                  >
-                    <Icon />
-                  </Avatar>
-                  <Typography variant="h3" gutterBottom>
-                    {s.title}
-                  </Typography>
-                  <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-                    {s.text}
-                  </Typography>
-                </CardContent>
-              </Card>
-            </Grid>
+            <Card key={s.title} className="[--card-spacing:--spacing(5)]">
+              <CardHeader>
+                <span
+                  className="mb-3 grid size-10 place-items-center rounded-lg border bg-muted"
+                  aria-hidden="true"
+                >
+                  <Icon className="size-5" />
+                </span>
+                <CardTitle>
+                  <h3>{s.title}</h3>
+                </CardTitle>
+                <CardDescription>{s.text}</CardDescription>
+              </CardHeader>
+            </Card>
           )
         })}
-      </Grid>
+      </div>
     </Section>
   )
 }

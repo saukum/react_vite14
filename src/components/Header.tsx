@@ -1,130 +1,131 @@
-import { useState } from 'react'
-import Close from '@mui/icons-material/Close'
-import Menu from '@mui/icons-material/Menu'
-import Public from '@mui/icons-material/Public'
-import AppBar from '@mui/material/AppBar'
-import Avatar from '@mui/material/Avatar'
-import Box from '@mui/material/Box'
-import Button from '@mui/material/Button'
-import Container from '@mui/material/Container'
-import Divider from '@mui/material/Divider'
-import Drawer from '@mui/material/Drawer'
-import IconButton from '@mui/material/IconButton'
-import List from '@mui/material/List'
-import ListItemButton from '@mui/material/ListItemButton'
-import ListItemText from '@mui/material/ListItemText'
-import Toolbar from '@mui/material/Toolbar'
-import Typography from '@mui/material/Typography'
-import useScrollTrigger from '@mui/material/useScrollTrigger'
+import { useRef, useState } from 'react'
+import type { MouseEvent } from 'react'
+import { Globe, Menu, X } from 'lucide-react'
+import { Button } from '@/components/ui/button'
+import { Separator } from '@/components/ui/separator'
+import {
+  Sheet,
+  SheetClose,
+  SheetContent,
+  SheetDescription,
+  SheetTitle,
+  SheetTrigger,
+} from '@/components/ui/sheet'
 import { brand, contacts, navLinks } from '../content'
 import { ThemeToggle } from './ThemeToggle'
 
 export function Header() {
   const [open, setOpen] = useState(false)
-  const scrolled = useScrollTrigger({ disableHysteresis: true, threshold: 8 })
-  const close = () => setOpen(false)
+  const target = useRef<string | null>(null)
+
+  // Пока меню открыто, прокрутка заблокирована, поэтому переходим
+  // к разделу только после его закрытия.
+  function goTo(e: MouseEvent<HTMLAnchorElement>) {
+    e.preventDefault()
+    target.current = e.currentTarget.getAttribute('href')
+    setOpen(false)
+  }
+
+  function handleClosed(e: Event) {
+    const hash = target.current
+    if (!hash) return
+    e.preventDefault()
+    target.current = null
+    history.pushState(null, '', hash)
+    document.querySelector(hash)?.scrollIntoView()
+  }
 
   return (
-    <AppBar
-      position="sticky"
-      color="default"
-      elevation={scrolled ? 3 : 0}
-      sx={{ bgcolor: 'background.paper', backgroundImage: 'none' }}
-    >
-      <Container maxWidth="lg">
-        <Toolbar disableGutters sx={{ gap: 1 }}>
-          <Box
-            component="a"
-            href="#top"
-            sx={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: 1.25,
-              mr: 'auto',
-              color: 'text.primary',
-              textDecoration: 'none',
-            }}
-          >
-            <Avatar sx={{ bgcolor: 'primary.main', color: 'primary.contrastText' }}>
-              <Public />
-            </Avatar>
-            <Box>
-              <Typography sx={{ fontWeight: 700, lineHeight: 1.15 }}>
-                {brand.name}
-              </Typography>
-              <Typography variant="caption" sx={{ color: 'text.secondary' }}>
-                {brand.tagline}
-              </Typography>
-            </Box>
-          </Box>
+    <header className="sticky top-0 z-40 border-b bg-background/80 backdrop-blur-lg">
+      <div className="mx-auto flex h-16 max-w-6xl items-center gap-2 px-4">
+        <a href="#top" className="mr-auto flex items-center gap-2.5">
+          <span className="grid size-9 place-items-center rounded-lg bg-primary text-primary-foreground">
+            <Globe className="size-5" aria-hidden="true" />
+          </span>
+          <span className="grid leading-tight">
+            <span className="font-semibold">{brand.name}</span>
+            <span className="text-xs text-muted-foreground">{brand.tagline}</span>
+          </span>
+        </a>
 
-          <Box
-            component="nav"
-            aria-label="Основное меню"
-            sx={{ display: { xs: 'none', md: 'flex' }, gap: 0.5 }}
-          >
-            {navLinks.map((link) => (
-              <Button key={link.href} color="inherit" href={link.href}>
-                {link.label}
-              </Button>
-            ))}
-          </Box>
-
-          <Button
-            href={contacts.phoneHref}
-            sx={{ display: { xs: 'none', lg: 'inline-flex' }, ml: 1 }}
-          >
-            {contacts.phone}
-          </Button>
-
-          <ThemeToggle />
-
-          <IconButton
-            color="inherit"
-            aria-label="Открыть меню"
-            aria-expanded={open}
-            onClick={() => setOpen(true)}
-            sx={{ display: { md: 'none' } }}
-          >
-            <Menu />
-          </IconButton>
-        </Toolbar>
-      </Container>
-
-      <Drawer
-        anchor="right"
-        open={open}
-        onClose={close}
-        slotProps={{ paper: { sx: { width: 'min(320px, 85vw)' } } }}
-      >
-        <Box sx={{ display: 'flex', justifyContent: 'flex-end', p: 1 }}>
-          <IconButton aria-label="Закрыть меню" onClick={close}>
-            <Close />
-          </IconButton>
-        </Box>
-        <Divider />
-        <List component="nav" aria-label="Мобильное меню">
+        <nav aria-label="Основное меню" className="hidden lg:flex">
           {navLinks.map((link) => (
-            <ListItemButton
-              key={link.href}
-              component="a"
-              href={link.href}
-              onClick={close}
-              sx={{ py: 1.75, px: 3 }}
-            >
-              <ListItemText primary={link.label} />
-            </ListItemButton>
+            <Button key={link.href} asChild variant="ghost" className="h-9 px-3">
+              <a href={link.href}>{link.label}</a>
+            </Button>
           ))}
-        </List>
-        <Box sx={{ display: 'grid', gap: 1.5, p: 3, mt: 'auto' }}>
-          <Button variant="contained" size="large" href="#contact" onClick={close}>
-            Оставить заявку
-          </Button>
-          <Button size="large" href={contacts.phoneHref}>
-            {contacts.phone}
-          </Button>
-        </Box>
-      </Drawer>
-    </AppBar>
+        </nav>
+
+        <a
+          href={contacts.phoneHref}
+          className="mx-2 hidden text-sm font-semibold whitespace-nowrap xl:block"
+        >
+          {contacts.phone}
+        </a>
+
+        <ThemeToggle />
+
+        <Sheet open={open} onOpenChange={setOpen}>
+          <SheetTrigger asChild>
+            <Button
+              variant="outline"
+              size="icon"
+              className="size-10 lg:hidden"
+              aria-label="Открыть меню"
+            >
+              <Menu />
+            </Button>
+          </SheetTrigger>
+
+          <SheetContent
+            showCloseButton={false}
+            className="gap-0"
+            onCloseAutoFocus={handleClosed}
+          >
+            <div className="flex items-center justify-between p-4">
+              <SheetTitle>Меню</SheetTitle>
+              <SheetClose asChild>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  className="size-10"
+                  aria-label="Закрыть меню"
+                >
+                  <X />
+                </Button>
+              </SheetClose>
+            </div>
+            <SheetDescription className="sr-only">
+              Разделы сайта и контакты
+            </SheetDescription>
+            <Separator />
+
+            <nav aria-label="Мобильное меню" className="grid p-2">
+              {navLinks.map((link) => (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  onClick={goTo}
+                  className="rounded-lg px-3 py-3.5 text-base font-medium hover:bg-muted"
+                >
+                  {link.label}
+                </a>
+              ))}
+            </nav>
+
+            <div className="mt-auto grid gap-2 p-4">
+              <Button asChild className="h-12 text-base">
+                <a href="#contact" onClick={goTo}>
+                  Оставить заявку
+                </a>
+              </Button>
+              <Button asChild variant="outline" className="h-12 text-base">
+                <a href={contacts.phoneHref}>{contacts.phone}</a>
+              </Button>
+            </div>
+          </SheetContent>
+        </Sheet>
+      </div>
+    </header>
   )
 }

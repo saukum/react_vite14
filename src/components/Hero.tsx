@@ -1,21 +1,16 @@
-import ArrowForward from '@mui/icons-material/ArrowForward'
-import Check from '@mui/icons-material/Check'
-import VerifiedUserOutlined from '@mui/icons-material/VerifiedUserOutlined'
-import Box from '@mui/material/Box'
-import Button from '@mui/material/Button'
-import Card from '@mui/material/Card'
-import CardContent from '@mui/material/CardContent'
-import CardHeader from '@mui/material/CardHeader'
-import Chip from '@mui/material/Chip'
-import Container from '@mui/material/Container'
-import Grid from '@mui/material/Grid'
-import LinearProgress from '@mui/material/LinearProgress'
-import Paper from '@mui/material/Paper'
-import Stack from '@mui/material/Stack'
-import Step from '@mui/material/Step'
-import StepLabel from '@mui/material/StepLabel'
-import Stepper from '@mui/material/Stepper'
-import Typography from '@mui/material/Typography'
+import { ArrowRight, Check, Loader, ShieldCheck } from 'lucide-react'
+import { cn } from '@/lib/utils'
+import { Badge } from '@/components/ui/badge'
+import { Button } from '@/components/ui/button'
+import {
+  Card,
+  CardAction,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from '@/components/ui/card'
+import { Progress } from '@/components/ui/progress'
 import { stats } from '../content'
 
 const trust = [
@@ -24,112 +19,105 @@ const trust = [
   'Сопровождаем до результата',
 ]
 
-const timeline = ['Документы проверены', 'Анкета заполнена', 'Запись на подачу']
+const timeline = [
+  { label: 'Документы проверены', done: true },
+  { label: 'Анкета заполнена', done: true },
+  { label: 'Запись на подачу', done: false },
+]
 
 export function Hero() {
   return (
-    <Box
-      component="section"
+    <section
       id="top"
-      sx={(theme) => ({
-        pt: { xs: 5, md: 11 },
-        pb: { xs: 2, md: 4 },
-        backgroundImage: `linear-gradient(180deg, rgba(${theme.vars!.palette.primary.mainChannel} / 0.14), transparent 75%)`,
-      })}
+      className="bg-[radial-gradient(60rem_30rem_at_50%_-10rem,var(--muted),transparent)] pt-10 pb-4 lg:pt-20"
     >
-      <Container maxWidth="lg">
-        <Grid container spacing={{ xs: 5, md: 8 }} sx={{ alignItems: 'center' }}>
-          <Grid size={{ xs: 12, md: 7 }}>
-            <Chip
-              icon={<VerifiedUserOutlined />}
-              label="Визовая поддержка под ключ"
-              color="primary"
-              variant="outlined"
-              sx={{ mb: 2.5 }}
-            />
-            <Typography variant="h1" gutterBottom>
+      <div className="mx-auto max-w-6xl px-4">
+        <div className="grid items-center gap-10 lg:grid-cols-[1.3fr_1fr] lg:gap-16">
+          <div>
+            <Badge variant="secondary" className="mb-5 h-7 px-3">
+              <ShieldCheck aria-hidden="true" />
+              Визовая поддержка под ключ
+            </Badge>
+            <h1 className="text-4xl font-semibold tracking-tighter text-balance sm:text-5xl lg:text-6xl">
               Виза без лишних{' '}
-              <Box component="span" sx={{ color: 'primary.main' }}>
-                ошибок и стресса
-              </Box>
-            </Typography>
-            <Typography
-              sx={{ color: 'text.secondary', fontSize: '1.125rem', maxWidth: 520 }}
-            >
+              <span className="text-muted-foreground">ошибок и стресса</span>
+            </h1>
+            <p className="mt-5 max-w-xl text-lg text-muted-foreground">
               Подберём тип визы, проверим документы, заполним анкету и запишем на
               подачу. Вы всегда знаете, на каком этапе заявка.
-            </Typography>
+            </p>
 
-            <Stack
-              direction={{ xs: 'column', sm: 'row' }}
-              spacing={1.5}
-              sx={{ mt: 4 }}
-            >
-              <Button
-                variant="contained"
-                size="large"
-                href="#contact"
-                endIcon={<ArrowForward />}
-              >
-                Бесплатная консультация
+            <div className="mt-8 grid gap-3 sm:flex">
+              <Button asChild className="h-12 px-6 text-base">
+                <a href="#contact">
+                  Бесплатная консультация
+                  <ArrowRight data-icon="inline-end" />
+                </a>
               </Button>
-              <Button variant="outlined" size="large" href="#countries">
-                Направления
+              <Button asChild variant="outline" className="h-12 px-6 text-base">
+                <a href="#countries">Направления</a>
               </Button>
-            </Stack>
+            </div>
 
-            <Stack
-              direction="row"
-              useFlexGap
-              sx={{ flexWrap: 'wrap', gap: 1, mt: 3 }}
-            >
+            <ul className="mt-7 grid gap-2 text-sm sm:flex sm:flex-wrap sm:gap-x-5">
               {trust.map((t) => (
-                <Chip key={t} icon={<Check />} label={t} />
+                <li key={t} className="flex items-center gap-2">
+                  <Check className="size-4" aria-hidden="true" />
+                  {t}
+                </li>
               ))}
-            </Stack>
-          </Grid>
+            </ul>
+          </div>
 
-          <Grid size={{ xs: 12, md: 5 }}>
-            <Card elevation={6} aria-label="Пример статуса заявки">
-              <CardHeader
-                title="Заявка · Шенген"
-                subheader="Обновления — по каждому шагу"
-                action={<Chip size="small" label="Пример" />}
-                slotProps={{ title: { sx: { fontWeight: 600 } } }}
-              />
-              <LinearProgress
-                variant="determinate"
-                value={66}
-                aria-label="Готовность заявки в примере"
-              />
+          <Card aria-label="Пример статуса заявки" className="shadow-xl">
+            <CardHeader>
+              <CardTitle>Заявка · Шенген</CardTitle>
+              <CardDescription>Обновления — по каждому шагу</CardDescription>
+              <CardAction>
+                <Badge variant="outline">Пример</Badge>
+              </CardAction>
+            </CardHeader>
+            <CardContent className="grid gap-4">
+              <ol className="grid gap-3">
+                {timeline.map((t) => (
+                  <li key={t.label} className="flex items-center gap-3">
+                    <span
+                      className={cn(
+                        'grid size-7 place-items-center rounded-full',
+                        t.done
+                          ? 'bg-primary text-primary-foreground'
+                          : 'border text-muted-foreground',
+                      )}
+                      aria-hidden="true"
+                    >
+                      {t.done ? (
+                        <Check className="size-4" />
+                      ) : (
+                        <Loader className="size-4 motion-safe:animate-spin" />
+                      )}
+                    </span>
+                    <span className={cn(!t.done && 'text-muted-foreground')}>
+                      {t.label}
+                    </span>
+                  </li>
+                ))}
+              </ol>
+              <Progress value={66} aria-label="Готовность заявки в примере" />
+            </CardContent>
+          </Card>
+        </div>
+
+        <dl className="mt-10 grid gap-3 sm:grid-cols-3 lg:mt-16">
+          {stats.map((s) => (
+            <Card key={s.label} size="sm">
               <CardContent>
-                <Stepper activeStep={2} orientation="vertical">
-                  {timeline.map((label) => (
-                    <Step key={label}>
-                      <StepLabel>{label}</StepLabel>
-                    </Step>
-                  ))}
-                </Stepper>
+                <dt className="text-2xl font-semibold tracking-tight">{s.value}</dt>
+                <dd className="text-muted-foreground">{s.label}</dd>
               </CardContent>
             </Card>
-          </Grid>
-        </Grid>
-
-        <Grid container spacing={2} sx={{ mt: { xs: 5, md: 8 } }}>
-          {stats.map((s) => (
-            <Grid key={s.label} size={{ xs: 12, sm: 4 }}>
-              <Paper variant="outlined" sx={{ p: 2.5, height: '100%' }}>
-                <Typography variant="h5" component="p" sx={{ fontWeight: 700 }}>
-                  {s.value}
-                </Typography>
-                <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-                  {s.label}
-                </Typography>
-              </Paper>
-            </Grid>
           ))}
-        </Grid>
-      </Container>
-    </Box>
+        </dl>
+      </div>
+    </section>
   )
 }

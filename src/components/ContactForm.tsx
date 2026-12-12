@@ -1,27 +1,20 @@
 import { useState } from 'react'
 import type { FormEvent } from 'react'
-import MailOutlined from '@mui/icons-material/MailOutlined'
-import PhoneOutlined from '@mui/icons-material/PhoneOutlined'
-import PlaceOutlined from '@mui/icons-material/PlaceOutlined'
-import ScheduleOutlined from '@mui/icons-material/ScheduleOutlined'
-import Send from '@mui/icons-material/Send'
-import Avatar from '@mui/material/Avatar'
-import Box from '@mui/material/Box'
-import Button from '@mui/material/Button'
-import Checkbox from '@mui/material/Checkbox'
-import Container from '@mui/material/Container'
-import FormControlLabel from '@mui/material/FormControlLabel'
-import Grid from '@mui/material/Grid'
-import Link from '@mui/material/Link'
-import List from '@mui/material/List'
-import ListItem from '@mui/material/ListItem'
-import ListItemAvatar from '@mui/material/ListItemAvatar'
-import ListItemText from '@mui/material/ListItemText'
-import MenuItem from '@mui/material/MenuItem'
-import Paper from '@mui/material/Paper'
-import Stack from '@mui/material/Stack'
-import TextField from '@mui/material/TextField'
-import Typography from '@mui/material/Typography'
+import { Clock, Mail, MapPin, Phone, Send } from 'lucide-react'
+import { Badge } from '@/components/ui/badge'
+import { Button } from '@/components/ui/button'
+import { Card, CardContent } from '@/components/ui/card'
+import { Checkbox } from '@/components/ui/checkbox'
+import { Field, FieldGroup, FieldLabel } from '@/components/ui/field'
+import { Input } from '@/components/ui/input'
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select'
+import { Textarea } from '@/components/ui/textarea'
 import { contacts, destinations } from '../content'
 
 type Props = {
@@ -31,20 +24,23 @@ type Props = {
 
 const info = [
   {
-    icon: PhoneOutlined,
+    icon: Phone,
     label: 'Телефон',
     value: contacts.phone,
     href: contacts.phoneHref,
   },
   {
-    icon: MailOutlined,
+    icon: Mail,
     label: 'Email',
     value: contacts.email,
     href: `mailto:${contacts.email}`,
   },
-  { icon: PlaceOutlined, label: 'Адрес', value: contacts.address },
-  { icon: ScheduleOutlined, label: 'Режим работы', value: contacts.hours },
+  { icon: MapPin, label: 'Адрес', value: contacts.address },
+  { icon: Clock, label: 'Режим работы', value: contacts.hours },
 ]
+
+// Высота 44px и шрифт 16px: удобно нажимать, iOS не увеличивает страницу.
+const control = 'h-11 text-base'
 
 export function ContactForm({ country, onCountryChange }: Props) {
   const [name, setName] = useState('')
@@ -71,130 +67,135 @@ export function ContactForm({ country, onCountryChange }: Props) {
   }
 
   return (
-    <Box component="section" id="contact" sx={{ py: { xs: 7, md: 12 } }}>
-      <Container maxWidth="lg">
-        <Grid container spacing={{ xs: 4, md: 8 }}>
-          <Grid size={{ xs: 12, md: 6 }}>
-            <Typography variant="overline" sx={{ color: 'primary.main' }}>
-              Контакты
-            </Typography>
-            <Typography variant="h2" gutterBottom>
-              Оставьте заявку
-            </Typography>
-            <Typography sx={{ color: 'text.secondary' }}>
-              Расскажите, куда и когда планируете поездку. Мы свяжемся с вами и
-              бесплатно подскажем, с чего начать.
-            </Typography>
+    <section id="contact" className="py-16 lg:py-24">
+      <div className="mx-auto grid max-w-6xl gap-10 px-4 lg:grid-cols-2 lg:gap-16">
+        <div>
+          <Badge variant="outline" className="mb-3">
+            Контакты
+          </Badge>
+          <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">
+            Оставьте заявку
+          </h2>
+          <p className="mt-3 text-muted-foreground">
+            Расскажите, куда и когда планируете поездку. Мы свяжемся с вами и
+            бесплатно подскажем, с чего начать.
+          </p>
 
-            <List sx={{ mt: 2 }}>
-              {info.map(({ icon: Icon, label, value, href }) => (
-                <ListItem key={label} disableGutters>
-                  <ListItemAvatar>
-                    <Avatar
-                      sx={{ bgcolor: 'action.selected', color: 'primary.main' }}
-                    >
-                      <Icon />
-                    </Avatar>
-                  </ListItemAvatar>
-                  <ListItemText
-                    primary={label}
-                    secondary={
-                      href ? (
-                        <Link href={href} underline="hover">
-                          {value}
-                        </Link>
-                      ) : (
-                        value
-                      )
-                    }
-                    slotProps={{
-                      primary: { variant: 'caption', color: 'text.secondary' },
-                      secondary: { variant: 'body1', color: 'text.primary' },
-                    }}
+          <ul className="mt-8 grid gap-5">
+            {info.map(({ icon: Icon, label, value, href }) => (
+              <li key={label} className="flex items-start gap-3">
+                <span
+                  className="grid size-10 shrink-0 place-items-center rounded-lg border bg-muted"
+                  aria-hidden="true"
+                >
+                  <Icon className="size-5" />
+                </span>
+                <div>
+                  <p className="text-xs text-muted-foreground">{label}</p>
+                  {href ? (
+                    <a href={href} className="font-medium hover:underline">
+                      {value}
+                    </a>
+                  ) : (
+                    <p className="font-medium">{value}</p>
+                  )}
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <Card className="shadow-xl [--card-spacing:--spacing(5)] sm:[--card-spacing:--spacing(7)]">
+          <CardContent>
+            <form onSubmit={handleSubmit}>
+              <FieldGroup>
+                <Field>
+                  <FieldLabel htmlFor="name">Ваше имя</FieldLabel>
+                  <Input
+                    id="name"
+                    name="name"
+                    autoComplete="name"
+                    required
+                    className={control}
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
                   />
-                </ListItem>
-              ))}
-            </List>
-          </Grid>
+                </Field>
 
-          <Grid size={{ xs: 12, md: 6 }}>
-            <Paper elevation={4} sx={{ p: { xs: 2.5, sm: 4 } }}>
-              <Stack component="form" spacing={2.5} onSubmit={handleSubmit}>
-                <TextField
-                  label="Ваше имя"
-                  name="name"
-                  autoComplete="name"
-                  required
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                />
-                <TextField
-                  label="Телефон"
-                  name="phone"
-                  type="tel"
-                  autoComplete="tel"
-                  placeholder="+7 ___ ___ __ __"
-                  required
-                  value={phone}
-                  onChange={(e) => setPhone(e.target.value)}
-                />
-                <TextField
-                  select
-                  label="Направление"
-                  name="country"
-                  value={country}
-                  onChange={(e) => onCountryChange(e.target.value)}
-                  slotProps={{
-                    select: { displayEmpty: true },
-                    inputLabel: { shrink: true },
-                  }}
-                >
-                  <MenuItem value="">Пока не выбрал(а)</MenuItem>
-                  {destinations.map((d) => (
-                    <MenuItem key={d.name} value={d.name}>
-                      {d.name}
-                    </MenuItem>
-                  ))}
-                  <MenuItem value="Другая страна">Другая страна</MenuItem>
-                </TextField>
-                <TextField
-                  label="Комментарий"
-                  name="comment"
-                  placeholder="Цель поездки, желаемые даты, вопросы"
-                  multiline
-                  minRows={3}
-                  value={comment}
-                  onChange={(e) => setComment(e.target.value)}
-                />
-                <FormControlLabel
-                  control={
-                    <Checkbox
-                      required
-                      checked={agree}
-                      onChange={(e) => setAgree(e.target.checked)}
-                    />
-                  }
-                  label="Согласен(на) на обработку персональных данных"
-                />
-                <Button
-                  type="submit"
-                  variant="contained"
-                  size="large"
-                  startIcon={<Send />}
-                >
+                <Field>
+                  <FieldLabel htmlFor="phone">Телефон</FieldLabel>
+                  <Input
+                    id="phone"
+                    name="phone"
+                    type="tel"
+                    autoComplete="tel"
+                    placeholder="+7 ___ ___ __ __"
+                    required
+                    className={control}
+                    value={phone}
+                    onChange={(e) => setPhone(e.target.value)}
+                  />
+                </Field>
+
+                <Field>
+                  <FieldLabel htmlFor="country">Направление</FieldLabel>
+                  <Select value={country} onValueChange={onCountryChange}>
+                    <SelectTrigger
+                      id="country"
+                      className="w-full text-base data-[size=default]:h-11"
+                    >
+                      <SelectValue placeholder="Пока не выбрал(а)" />
+                    </SelectTrigger>
+                    <SelectContent position="popper">
+                      {destinations.map((d) => (
+                        <SelectItem key={d.name} value={d.name} className="py-2.5">
+                          {d.name}
+                        </SelectItem>
+                      ))}
+                      <SelectItem value="Другая страна" className="py-2.5">
+                        Другая страна
+                      </SelectItem>
+                    </SelectContent>
+                  </Select>
+                </Field>
+
+                <Field>
+                  <FieldLabel htmlFor="comment">Комментарий</FieldLabel>
+                  <Textarea
+                    id="comment"
+                    name="comment"
+                    placeholder="Цель поездки, желаемые даты, вопросы"
+                    className="min-h-24 text-base"
+                    value={comment}
+                    onChange={(e) => setComment(e.target.value)}
+                  />
+                </Field>
+
+                <Field orientation="horizontal">
+                  <Checkbox
+                    id="agree"
+                    required
+                    className="size-5"
+                    checked={agree}
+                    onCheckedChange={(v) => setAgree(v === true)}
+                  />
+                  <FieldLabel htmlFor="agree" className="font-normal">
+                    Согласен(на) на обработку персональных данных
+                  </FieldLabel>
+                </Field>
+
+                <Button type="submit" className="h-12 text-base">
+                  <Send data-icon="inline-start" />
                   Отправить заявку
                 </Button>
-                <Typography
-                  variant="caption"
-                  sx={{ color: 'text.secondary', textAlign: 'center' }}
-                >
+                <p className="text-center text-xs text-muted-foreground">
                   Откроется ваша почтовая программа с готовым письмом.
-                </Typography>
-              </Stack>
-            </Paper>
-          </Grid>
-        </Grid>
-      </Container>
-    </Box>
+                </p>
+              </FieldGroup>
+            </form>
+          </CardContent>
+        </Card>
+      </div>
+    </section>
   )
 }
