@@ -5,10 +5,9 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-    --color-navy: var(--navy);
-    --color-navy-2: var(--navy-2);
-    --color-teal: var(--teal);
-    --color-highlight: var(--highlight);
+    --color-brand: var(--brand-1);
+    --color-brand-2: var(--brand-2);
+    --color-link: var(--link);
     --color-heading: var(--heading);
     --font-heading: var(--font-sans);
     --font-sans: system-ui, 'Segoe UI', Roboto, sans-serif;
@@ -52,60 +51,67 @@
     --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-/* Палитра первой версии сайта: тёмно-синий, янтарный, бирюзовый. */
+/* Палитра: индиго и бирюза. */
 :root {
-    --navy: #0e2a47;
-    --navy-2: #163a5f;
-    --highlight: #e8a317;
-    --teal: #1b8a8f;
-    --heading: #0e2a47;
+    --brand-1: #4f46e5;
+    --brand-2: #0891b2;
+    --link: #4338ca;
+    --heading: #0b1220;
+    --glow-1: rgb(79 70 229 / 22%);
+    --glow-2: rgb(8 145 178 / 20%);
 
-    --background: #ffffff;
-    --foreground: #34445a;
+    --background: #f6f7fb;
+    --foreground: #3b465c;
     --card: #ffffff;
-    --card-foreground: #34445a;
+    --card-foreground: #3b465c;
     --popover: #ffffff;
-    --popover-foreground: #34445a;
-    --primary: #e8a317;
-    --primary-foreground: #0e2a47;
-    --secondary: #f3f6fa;
-    --secondary-foreground: #0e2a47;
-    --muted: #f3f6fa;
-    --muted-foreground: #5f6f87;
-    --accent: #f3f6fa;
-    --accent-foreground: #0e2a47;
+    --popover-foreground: #3b465c;
+    --primary: #4f46e5;
+    --primary-foreground: #ffffff;
+    --secondary: #f1f3f9;
+    --secondary-foreground: #0b1220;
+    --muted: #eceffa;
+    --muted-foreground: #5b6578;
+    --accent: #f1f3f9;
+    --accent-foreground: #0b1220;
     --destructive: oklch(0.577 0.245 27.325);
-    --border: #dfe6ee;
-    --input: #dfe6ee;
-    --ring: #1b8a8f;
+    --border: rgb(15 23 42 / 10%);
+    --input: rgb(15 23 42 / 12%);
+    --ring: #4f46e5;
     --radius: 0.625rem;
 }
 
-/* Тёмный вариант той же палитры. */
 .dark {
-    --navy: #0e2a47;
-    --navy-2: #163a5f;
-    --teal: #4cc3c8;
-    --heading: #ffffff;
+    --brand-1: #818cf8;
+    --brand-2: #22d3ee;
+    --link: #a5b4fc;
+    --heading: #f1f5fb;
+    --glow-1: rgb(99 102 241 / 30%);
+    --glow-2: rgb(34 211 238 / 16%);
 
-    --background: #091a2e;
-    --foreground: #c4d3e6;
-    --card: #102845;
-    --card-foreground: #c4d3e6;
-    --popover: #102845;
-    --popover-foreground: #c4d3e6;
-    --primary: #e8a317;
-    --primary-foreground: #0e2a47;
-    --secondary: #1a3a60;
-    --secondary-foreground: #ffffff;
-    --muted: #0d223b;
-    --muted-foreground: #95a9c3;
-    --accent: #1a3a60;
-    --accent-foreground: #ffffff;
+    --background: #070b14;
+    --foreground: #c3cddf;
+    --card: #0f1729;
+    --card-foreground: #c3cddf;
+    --popover: #0f1729;
+    --popover-foreground: #c3cddf;
+    --primary: #5b5ef0;
+    --primary-foreground: #ffffff;
+    --secondary: #151f36;
+    --secondary-foreground: #f1f5fb;
+    --muted: #0b1220;
+    --muted-foreground: #94a3bd;
+    --accent: #151f36;
+    --accent-foreground: #f1f5fb;
     --destructive: oklch(0.704 0.191 22.216);
-    --border: rgb(255 255 255 / 12%);
-    --input: rgb(255 255 255 / 18%);
-    --ring: #4cc3c8;
+    --border: rgb(255 255 255 / 10%);
+    --input: rgb(255 255 255 / 16%);
+    --ring: #818cf8;
+}
+
+/* Фирменный градиент для иконок, кодов стран и заголовка. */
+@utility bg-brand-gradient {
+  background-image: linear-gradient(135deg, var(--brand-1), var(--brand-2));
 }
 
 @layer base {

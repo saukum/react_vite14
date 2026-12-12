@@ -4,8 +4,8 @@ export type Theme = 'light' | 'dark'
 
 const STORAGE_KEY = 'theme'
 const THEME_COLOR: Record<Theme, string> = {
-  light: '#ffffff',
-  dark: '#091a2e',
+  light: '#f6f7fb',
+  dark: '#070b14',
 }
 
 function readStored(): Theme | null {

@@ -21,7 +21,7 @@ export function Process() {
           <li key={s.title}>
             <Card className="h-full text-base">
               <CardHeader>
-                <Badge className="mb-2 size-9 rounded-full bg-navy p-0 text-sm font-extrabold text-highlight">{i + 1}</Badge>
+                <Badge className="mb-2 size-9 rounded-full bg-brand-gradient p-0 text-sm font-extrabold text-white">{i + 1}</Badge>
                 <CardTitle>
                   <h3>{s.title}</h3>
                 </CardTitle>

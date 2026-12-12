@@ -35,7 +35,7 @@ export function Destinations({ onSelect }: Props) {
               <CardHeader className="items-center">
                 <CardTitle className="flex items-center gap-3">
                   <span
-                    className="grid size-10 place-items-center rounded-md bg-navy text-sm font-extrabold text-highlight"
+                    className="grid size-10 place-items-center rounded-md bg-brand-gradient text-sm font-extrabold text-white"
                     aria-hidden="true"
                   >
                     {d.code}

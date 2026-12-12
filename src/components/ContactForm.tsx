@@ -85,7 +85,7 @@ export function ContactForm({ country, onCountryChange }: Props) {
             {info.map(({ icon: Icon, label, value, href }) => (
               <li key={label} className="flex items-start gap-3">
                 <span
-                  className="grid size-10 shrink-0 place-items-center rounded-md border bg-muted text-teal"
+                  className="grid size-10 shrink-0 place-items-center rounded-md border bg-secondary text-link"
                   aria-hidden="true"
                 >
                   <Icon className="size-5" />

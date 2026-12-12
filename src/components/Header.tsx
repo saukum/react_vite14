@@ -39,7 +39,7 @@ export function Header() {
     <header className="sticky top-0 z-40 border-b bg-background/92 backdrop-blur-lg">
       <div className="mx-auto flex h-16 max-w-6xl items-center gap-2 px-4">
         <a href="#top" className="mr-auto flex items-center gap-2.5">
-          <span className="grid size-9 place-items-center rounded-md bg-navy text-highlight">
+          <span className="grid size-9 place-items-center rounded-md bg-brand-gradient text-white">
             <Globe className="size-5" aria-hidden="true" />
           </span>
           <span className="grid leading-tight">

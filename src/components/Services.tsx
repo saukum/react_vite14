@@ -42,7 +42,7 @@ export function Services() {
             <Card key={s.title} className="text-base">
               <CardHeader>
                 <span
-                  className="mb-3 grid size-10 place-items-center rounded-md border bg-muted text-teal"
+                  className="mb-3 grid size-10 place-items-center rounded-md border bg-secondary text-link"
                   aria-hidden="true"
                 >
                   <Icon className="size-5" />
