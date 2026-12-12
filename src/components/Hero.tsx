@@ -116,13 +116,12 @@ export function Hero() {
           </Card>
         </div>
 
+        {/* dt и dd должны лежать не глубже одного div внутри dl. */}
         <dl className="mt-10 grid gap-3 sm:grid-cols-3 lg:mt-16">
           {stats.map((s) => (
-            <Card key={s.label} size="sm">
-              <CardContent>
-                <dt className="text-[1.6rem] font-extrabold text-heading">{s.value}</dt>
-                <dd className="text-muted-foreground">{s.label}</dd>
-              </CardContent>
+            <Card key={s.label} size="sm" className="gap-0.5 px-4">
+              <dt className="text-[1.6rem] font-extrabold text-heading">{s.value}</dt>
+              <dd className="text-muted-foreground">{s.label}</dd>
             </Card>
           ))}
         </dl>
