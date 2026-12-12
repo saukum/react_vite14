@@ -73,10 +73,10 @@ export function ContactForm({ country, onCountryChange }: Props) {
           <Badge variant="outline" className="mb-3">
             Контакты
           </Badge>
-          <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">
+          <h2 className="text-balance">
             Оставьте заявку
           </h2>
-          <p className="mt-3 text-muted-foreground">
+          <p className="mt-3 text-[1.05rem] text-muted-foreground">
             Расскажите, куда и когда планируете поездку. Мы свяжемся с вами и
             бесплатно подскажем, с чего начать.
           </p>
@@ -85,7 +85,7 @@ export function ContactForm({ country, onCountryChange }: Props) {
             {info.map(({ icon: Icon, label, value, href }) => (
               <li key={label} className="flex items-start gap-3">
                 <span
-                  className="grid size-10 shrink-0 place-items-center rounded-lg border bg-muted"
+                  className="grid size-10 shrink-0 place-items-center rounded-md border bg-muted text-teal"
                   aria-hidden="true"
                 >
                   <Icon className="size-5" />
@@ -105,7 +105,7 @@ export function ContactForm({ country, onCountryChange }: Props) {
           </ul>
         </div>
 
-        <Card className="shadow-xl [--card-spacing:--spacing(5)] sm:[--card-spacing:--spacing(7)]">
+        <Card className="shadow-lg">
           <CardContent>
             <form onSubmit={handleSubmit}>
               <FieldGroup>
@@ -184,7 +184,7 @@ export function ContactForm({ country, onCountryChange }: Props) {
                   </FieldLabel>
                 </Field>
 
-                <Button type="submit" className="h-12 text-base">
+                <Button type="submit" size="lg" className="h-11 text-base">
                   <Send data-icon="inline-start" />
                   Отправить заявку
                 </Button>

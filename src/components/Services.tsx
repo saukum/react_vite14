@@ -39,10 +39,10 @@ export function Services() {
         {services.map((s, i) => {
           const Icon = icons[i] ?? Compass
           return (
-            <Card key={s.title} className="[--card-spacing:--spacing(5)]">
+            <Card key={s.title} className="text-base">
               <CardHeader>
                 <span
-                  className="mb-3 grid size-10 place-items-center rounded-lg border bg-muted"
+                  className="mb-3 grid size-10 place-items-center rounded-md border bg-muted text-teal"
                   aria-hidden="true"
                 >
                   <Icon className="size-5" />
@@ -50,7 +50,7 @@ export function Services() {
                 <CardTitle>
                   <h3>{s.title}</h3>
                 </CardTitle>
-                <CardDescription>{s.text}</CardDescription>
+                <CardDescription className="text-base">{s.text}</CardDescription>
               </CardHeader>
             </Card>
           )

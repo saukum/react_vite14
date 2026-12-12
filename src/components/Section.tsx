@@ -25,17 +25,17 @@ export function Section({
   return (
     <section
       id={id}
-      className={cn('py-16 lg:py-24', tinted && 'border-y bg-muted/40')}
+      className={cn('py-16 lg:py-24', tinted && 'border-y bg-muted')}
     >
       <div className={cn('mx-auto px-4', narrow ? 'max-w-3xl' : 'max-w-6xl')}>
         <div className="mb-8 max-w-2xl lg:mb-12">
           <Badge variant="outline" className="mb-3">
             {kicker}
           </Badge>
-          <h2 className="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
+          <h2 className="text-balance">
             {title}
           </h2>
-          {lead && <p className="mt-3 text-muted-foreground">{lead}</p>}
+          {lead && <p className="mt-3 text-[1.05rem] text-muted-foreground">{lead}</p>}
         </div>
         {children}
       </div>

@@ -31,11 +31,11 @@ export function Destinations({ onSelect }: Props) {
             aria-label={`${d.name}: оставить заявку`}
             className="group rounded-xl outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
           >
-            <Card className="h-full transition group-hover:-translate-y-0.5 group-hover:shadow-lg group-hover:ring-foreground/25">
+            <Card className="h-full text-base transition group-hover:-translate-y-0.5 group-hover:shadow-lg group-hover:ring-foreground/25">
               <CardHeader className="items-center">
-                <CardTitle className="flex items-center gap-3 text-lg">
+                <CardTitle className="flex items-center gap-3">
                   <span
-                    className="grid size-10 place-items-center rounded-lg bg-primary text-sm font-semibold text-primary-foreground"
+                    className="grid size-10 place-items-center rounded-md bg-navy text-sm font-extrabold text-highlight"
                     aria-hidden="true"
                   >
                     {d.code}

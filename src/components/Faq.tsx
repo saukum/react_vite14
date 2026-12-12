@@ -16,10 +16,10 @@ export function Faq() {
           <Accordion type="single" collapsible>
             {faq.map((item) => (
               <AccordionItem key={item.q} value={item.q}>
-                <AccordionTrigger className="py-4 text-base">
+                <AccordionTrigger className="py-4 text-base font-semibold">
                   {item.q}
                 </AccordionTrigger>
-                <AccordionContent className="pb-4 text-muted-foreground">
+                <AccordionContent className="pb-4 text-base text-muted-foreground">
                   {item.a}
                 </AccordionContent>
               </AccordionItem>

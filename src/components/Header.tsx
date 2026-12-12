@@ -36,14 +36,14 @@ export function Header() {
   }
 
   return (
-    <header className="sticky top-0 z-40 border-b bg-background/80 backdrop-blur-lg">
+    <header className="sticky top-0 z-40 border-b bg-background/92 backdrop-blur-lg">
       <div className="mx-auto flex h-16 max-w-6xl items-center gap-2 px-4">
         <a href="#top" className="mr-auto flex items-center gap-2.5">
-          <span className="grid size-9 place-items-center rounded-lg bg-primary text-primary-foreground">
+          <span className="grid size-9 place-items-center rounded-md bg-navy text-highlight">
             <Globe className="size-5" aria-hidden="true" />
           </span>
           <span className="grid leading-tight">
-            <span className="font-semibold">{brand.name}</span>
+            <span className="font-bold text-heading">{brand.name}</span>
             <span className="text-xs text-muted-foreground">{brand.tagline}</span>
           </span>
         </a>
@@ -58,7 +58,7 @@ export function Header() {
 
         <a
           href={contacts.phoneHref}
-          className="mx-2 hidden text-sm font-semibold whitespace-nowrap xl:block"
+          className="mx-2 hidden text-sm font-bold whitespace-nowrap text-heading xl:block"
         >
           {contacts.phone}
         </a>
