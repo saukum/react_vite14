@@ -1,27 +1,30 @@
-import { ChevronDown } from 'lucide-react'
+import ExpandMore from '@mui/icons-material/ExpandMore'
+import Accordion from '@mui/material/Accordion'
+import AccordionDetails from '@mui/material/AccordionDetails'
+import AccordionSummary from '@mui/material/AccordionSummary'
+import Typography from '@mui/material/Typography'
 import { faq } from '../content'
+import { Section } from './Section'
 
 export function Faq() {
   return (
-    <section className="section section--tint" id="faq">
-      <div className="container container--narrow">
-        <header className="section__head">
-          <p className="kicker">Вопросы</p>
-          <h2>Частые вопросы</h2>
-        </header>
-
-        <div className="faq">
-          {faq.map((item) => (
-            <details key={item.q} className="faq__item">
-              <summary>
-                <span>{item.q}</span>
-                <ChevronDown size={20} aria-hidden="true" />
-              </summary>
-              <p>{item.a}</p>
-            </details>
-          ))}
-        </div>
-      </div>
-    </section>
+    <Section id="faq" kicker="Вопросы" title="Частые вопросы" maxWidth="md" tinted>
+      {faq.map((item, i) => (
+        <Accordion key={item.q}>
+          <AccordionSummary
+            expandIcon={<ExpandMore />}
+            id={`faq-${i}-header`}
+            aria-controls={`faq-${i}-content`}
+          >
+            <Typography component="span" sx={{ fontWeight: 600 }}>
+              {item.q}
+            </Typography>
+          </AccordionSummary>
+          <AccordionDetails>
+            <Typography sx={{ color: 'text.secondary' }}>{item.a}</Typography>
+          </AccordionDetails>
+        </Accordion>
+      ))}
+    </Section>
   )
 }

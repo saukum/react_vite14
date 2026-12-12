@@ -12,11 +12,18 @@
       content="Визовый центр: консультация, проверка документов, заполнение анкет и запись на подачу. Шенген, США, Великобритания, Канада, Китай, Япония."
     />
     <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#f6f7fb" />
+    <meta name="theme-color" content="#f7f8fc" />
     <title>Виза Бюро — визовые услуги</title>
+    <style>
+      /* Фон до загрузки JavaScript, чтобы тёмная тема не мигала белым. */
+      html[data-theme='dark'] {
+        background: #0f1117;
+        color-scheme: dark;
+      }
+    </style>
     <script>
-      // Выставляем тему до первой отрисовки, чтобы не было мигания.
-      (function () {
+      // Выставляем тему до первой отрисовки. Ключ тот же, что у MUI.
+      ;(function () {
         var theme
         try {
           theme = localStorage.getItem('theme')
@@ -26,10 +33,7 @@
             ? 'dark'
             : 'light'
         }
-        document.documentElement.dataset.theme = theme
-        document
-          .querySelector('meta[name="theme-color"]')
-          .setAttribute('content', theme === 'dark' ? '#070b14' : '#f6f7fb')
+        document.documentElement.setAttribute('data-theme', theme)
       })()
     </script>
   </head>

@@ -1,12 +1,50 @@
 import { useState } from 'react'
 import type { FormEvent } from 'react'
-import { Clock, Mail, MapPin, Phone, Send } from 'lucide-react'
+import MailOutlined from '@mui/icons-material/MailOutlined'
+import PhoneOutlined from '@mui/icons-material/PhoneOutlined'
+import PlaceOutlined from '@mui/icons-material/PlaceOutlined'
+import ScheduleOutlined from '@mui/icons-material/ScheduleOutlined'
+import Send from '@mui/icons-material/Send'
+import Avatar from '@mui/material/Avatar'
+import Box from '@mui/material/Box'
+import Button from '@mui/material/Button'
+import Checkbox from '@mui/material/Checkbox'
+import Container from '@mui/material/Container'
+import FormControlLabel from '@mui/material/FormControlLabel'
+import Grid from '@mui/material/Grid'
+import Link from '@mui/material/Link'
+import List from '@mui/material/List'
+import ListItem from '@mui/material/ListItem'
+import ListItemAvatar from '@mui/material/ListItemAvatar'
+import ListItemText from '@mui/material/ListItemText'
+import MenuItem from '@mui/material/MenuItem'
+import Paper from '@mui/material/Paper'
+import Stack from '@mui/material/Stack'
+import TextField from '@mui/material/TextField'
+import Typography from '@mui/material/Typography'
 import { contacts, destinations } from '../content'
 
 type Props = {
   country: string
   onCountryChange: (country: string) => void
 }
+
+const info = [
+  {
+    icon: PhoneOutlined,
+    label: 'Телефон',
+    value: contacts.phone,
+    href: contacts.phoneHref,
+  },
+  {
+    icon: MailOutlined,
+    label: 'Email',
+    value: contacts.email,
+    href: `mailto:${contacts.email}`,
+  },
+  { icon: PlaceOutlined, label: 'Адрес', value: contacts.address },
+  { icon: ScheduleOutlined, label: 'Режим работы', value: contacts.hours },
+]
 
 export function ContactForm({ country, onCountryChange }: Props) {
   const [name, setName] = useState('')
@@ -33,122 +71,130 @@ export function ContactForm({ country, onCountryChange }: Props) {
   }
 
   return (
-    <section className="section" id="contact">
-      <div className="container contact">
-        <div className="contact__info">
-          <p className="kicker">Контакты</p>
-          <h2>Оставьте заявку</h2>
-          <p className="section__lead">
-            Расскажите, куда и когда планируете поездку. Мы свяжемся с вами и
-            бесплатно подскажем, с чего начать.
-          </p>
+    <Box component="section" id="contact" sx={{ py: { xs: 7, md: 12 } }}>
+      <Container maxWidth="lg">
+        <Grid container spacing={{ xs: 4, md: 8 }}>
+          <Grid size={{ xs: 12, md: 6 }}>
+            <Typography variant="overline" sx={{ color: 'primary.main' }}>
+              Контакты
+            </Typography>
+            <Typography variant="h2" gutterBottom>
+              Оставьте заявку
+            </Typography>
+            <Typography sx={{ color: 'text.secondary' }}>
+              Расскажите, куда и когда планируете поездку. Мы свяжемся с вами и
+              бесплатно подскажем, с чего начать.
+            </Typography>
 
-          <ul className="contact__list">
-            <li>
-              <Phone size={20} aria-hidden="true" />
-              <div>
-                <span>Телефон</span>
-                <a href={contacts.phoneHref}>{contacts.phone}</a>
-              </div>
-            </li>
-            <li>
-              <Mail size={20} aria-hidden="true" />
-              <div>
-                <span>Email</span>
-                <a href={`mailto:${contacts.email}`}>{contacts.email}</a>
-              </div>
-            </li>
-            <li>
-              <MapPin size={20} aria-hidden="true" />
-              <div>
-                <span>Адрес</span>
-                {contacts.address}
-              </div>
-            </li>
-            <li>
-              <Clock size={20} aria-hidden="true" />
-              <div>
-                <span>Режим работы</span>
-                {contacts.hours}
-              </div>
-            </li>
-          </ul>
-        </div>
-
-        <form className="form" onSubmit={handleSubmit}>
-          <label className="field">
-            <span>Ваше имя</span>
-            <input
-              type="text"
-              name="name"
-              autoComplete="name"
-              required
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-            />
-          </label>
-
-          <label className="field">
-            <span>Телефон</span>
-            <input
-              type="tel"
-              name="phone"
-              autoComplete="tel"
-              inputMode="tel"
-              required
-              placeholder="+7 ___ ___ __ __"
-              value={phone}
-              onChange={(e) => setPhone(e.target.value)}
-            />
-          </label>
-
-          <label className="field">
-            <span>Направление</span>
-            <select
-              name="country"
-              value={country}
-              onChange={(e) => onCountryChange(e.target.value)}
-            >
-              <option value="">Пока не выбрал(а)</option>
-              {destinations.map((d) => (
-                <option key={d.name} value={d.name}>
-                  {d.name}
-                </option>
+            <List sx={{ mt: 2 }}>
+              {info.map(({ icon: Icon, label, value, href }) => (
+                <ListItem key={label} disableGutters>
+                  <ListItemAvatar>
+                    <Avatar
+                      sx={{ bgcolor: 'action.selected', color: 'primary.main' }}
+                    >
+                      <Icon />
+                    </Avatar>
+                  </ListItemAvatar>
+                  <ListItemText
+                    primary={label}
+                    secondary={
+                      href ? (
+                        <Link href={href} underline="hover">
+                          {value}
+                        </Link>
+                      ) : (
+                        value
+                      )
+                    }
+                    slotProps={{
+                      primary: { variant: 'caption', color: 'text.secondary' },
+                      secondary: { variant: 'body1', color: 'text.primary' },
+                    }}
+                  />
+                </ListItem>
               ))}
-              <option value="Другая страна">Другая страна</option>
-            </select>
-          </label>
+            </List>
+          </Grid>
 
-          <label className="field">
-            <span>Комментарий</span>
-            <textarea
-              name="comment"
-              rows={3}
-              placeholder="Цель поездки, желаемые даты, вопросы"
-              value={comment}
-              onChange={(e) => setComment(e.target.value)}
-            />
-          </label>
-
-          <label className="check">
-            <input
-              type="checkbox"
-              required
-              checked={agree}
-              onChange={(e) => setAgree(e.target.checked)}
-            />
-            <span>Согласен(на) на обработку персональных данных</span>
-          </label>
-
-          <button className="btn btn--primary btn--lg" type="submit">
-            <Send size={18} aria-hidden="true" />
-            Отправить заявку
-          </button>
-          <p className="fineprint">
-            Откроется ваша почтовая программа с готовым письмом.
-          </p>
-        </form>
-      </div>
-    </section>
+          <Grid size={{ xs: 12, md: 6 }}>
+            <Paper elevation={4} sx={{ p: { xs: 2.5, sm: 4 } }}>
+              <Stack component="form" spacing={2.5} onSubmit={handleSubmit}>
+                <TextField
+                  label="Ваше имя"
+                  name="name"
+                  autoComplete="name"
+                  required
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                />
+                <TextField
+                  label="Телефон"
+                  name="phone"
+                  type="tel"
+                  autoComplete="tel"
+                  placeholder="+7 ___ ___ __ __"
+                  required
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
+                />
+                <TextField
+                  select
+                  label="Направление"
+                  name="country"
+                  value={country}
+                  onChange={(e) => onCountryChange(e.target.value)}
+                  slotProps={{
+                    select: { displayEmpty: true },
+                    inputLabel: { shrink: true },
+                  }}
+                >
+                  <MenuItem value="">Пока не выбрал(а)</MenuItem>
+                  {destinations.map((d) => (
+                    <MenuItem key={d.name} value={d.name}>
+                      {d.name}
+                    </MenuItem>
+                  ))}
+                  <MenuItem value="Другая страна">Другая страна</MenuItem>
+                </TextField>
+                <TextField
+                  label="Комментарий"
+                  name="comment"
+                  placeholder="Цель поездки, желаемые даты, вопросы"
+                  multiline
+                  minRows={3}
+                  value={comment}
+                  onChange={(e) => setComment(e.target.value)}
+                />
+                <FormControlLabel
+                  control={
+                    <Checkbox
+                      required
+                      checked={agree}
+                      onChange={(e) => setAgree(e.target.checked)}
+                    />
+                  }
+                  label="Согласен(на) на обработку персональных данных"
+                />
+                <Button
+                  type="submit"
+                  variant="contained"
+                  size="large"
+                  startIcon={<Send />}
+                >
+                  Отправить заявку
+                </Button>
+                <Typography
+                  variant="caption"
+                  sx={{ color: 'text.secondary', textAlign: 'center' }}
+                >
+                  Откроется ваша почтовая программа с готовым письмом.
+                </Typography>
+              </Stack>
+            </Paper>
+          </Grid>
+        </Grid>
+      </Container>
+    </Box>
   )
 }
