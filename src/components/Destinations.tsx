@@ -4,10 +4,11 @@ import {
   Card,
   CardAction,
   CardContent,
+  CardDescription,
   CardHeader,
   CardTitle,
 } from '@/components/ui/card'
-import { destinations } from '../content'
+import { destinations, studyCountries, studyOption } from '../content'
 import { Section } from './Section'
 
 type Props = {
@@ -63,6 +64,40 @@ export function Destinations({ onSelect }: Props) {
           </a>
         ))}
       </div>
+
+      <Card className="mt-4 text-base">
+        <CardHeader>
+          <CardTitle>
+            <h3>Студенческие визы в Европу</h3>
+          </CardTitle>
+          <CardDescription>
+            Национальные визы (тип D) для учёбы. Выберите страну, чтобы оставить
+            заявку.
+          </CardDescription>
+        </CardHeader>
+        <CardContent>
+          <ul className="grid gap-2 min-[360px]:grid-cols-2 lg:grid-cols-4">
+            {studyCountries.map((c) => (
+              <li key={c.code}>
+                <a
+                  href="#contact"
+                  onClick={() => onSelect(studyOption(c.name))}
+                  aria-label={`${c.name}: заявка на студенческую визу`}
+                  className="flex h-full flex-col items-center gap-2 rounded-lg border p-2.5 text-center font-medium sm:flex-row sm:gap-2.5 sm:text-left transition outline-none hover:border-foreground/25 hover:bg-secondary focus-visible:ring-3 focus-visible:ring-ring/50"
+                >
+                  <span
+                    className="grid size-8 shrink-0 place-items-center rounded-md bg-brand-gradient text-xs font-extrabold text-white"
+                    aria-hidden="true"
+                  >
+                    {c.code}
+                  </span>
+                  {c.name}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </CardContent>
+      </Card>
 
       <p className="mt-5 text-xs text-muted-foreground">
         Сроки и консульские сборы устанавливает консульство и могут меняться —

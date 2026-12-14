@@ -15,7 +15,12 @@ import {
   SelectValue,
 } from '@/components/ui/select'
 import { Textarea } from '@/components/ui/textarea'
-import { contacts, destinations } from '../content'
+import {
+  contacts,
+  destinations,
+  studyCountries,
+  studyOption,
+} from '../content'
 
 type Props = {
   country: string
@@ -150,6 +155,15 @@ export function ContactForm({ country, onCountryChange }: Props) {
                       {destinations.map((d) => (
                         <SelectItem key={d.name} value={d.name} className="py-2.5">
                           {d.name}
+                        </SelectItem>
+                      ))}
+                      {studyCountries.map((c) => (
+                        <SelectItem
+                          key={c.code}
+                          value={studyOption(c.name)}
+                          className="py-2.5"
+                        >
+                          {studyOption(c.name)}
                         </SelectItem>
                       ))}
                       <SelectItem value="Другая страна" className="py-2.5">
